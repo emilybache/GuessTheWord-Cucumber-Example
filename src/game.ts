@@ -22,10 +22,6 @@ export class Game {
     }
   }
 
-  getWordLength(): number {
-    return this.word.length;
-  }
-
   makeGuess(guess: string): void {
     this.score++;
     if (guess.length === 1) {

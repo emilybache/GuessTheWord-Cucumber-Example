@@ -22,10 +22,6 @@ When('the Breaker joins the Maker\'s game', function () {
   game.join();
 });
 
-Then('the Breaker must guess a word with {int} characters', function (expectedLength: number) {
-  assert.strictEqual(game.getWordLength(), expectedLength);
-});
-
 Then('the Maker gives the clue {string}', function (expectedClue: string) {
   assert.strictEqual(game.getClue(), expectedClue);
 });
@@ -65,23 +61,3 @@ Then('the score is {int}', function (expectedScore: number) {
   assert.strictEqual(game.getScore(), expectedScore);
 });
 
-When('makes a guess {string}', function (guess: string) {
-  game.makeGuess(guess);
-});
-
-Then('the Maker gives the score', function () {
-  assert.ok(game.getScore() >= 0);
-});
-
-Given('the Maker has chosen a word', function () {
-  game = new Game();
-  game.start('silky');
-});
-
-When('the Breaker makes a guess', function () {
-  game.makeGuess('s');
-});
-
-Then('the Maker is asked to score', function () {
-  assert.ok(game.getScore() >= 0);
-});
